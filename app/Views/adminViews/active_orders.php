@@ -857,9 +857,9 @@ function openActionMenu(id) {
     if (row.dataset.paid === '0') {
         actions.push(`
             <button type="button" class="action-modal-item" onclick="markPaid(${id})">
-                <span class="icon">💰</span>
-                <span class="text">Mark as Paid<small>Collect ₱${Number(row.dataset.price).toFixed(2)} payment now</small></span>
-            </button>
+    <img src="<?= base_url('images/green-check.svg') ?>" alt="" style="width:28px;height:28px;display:block;">
+    <span class="text">Mark as Paid<small>Collect ₱${Number(row.dataset.price).toFixed(2)} payment now</small></span>
+</button>
         `);
     }
 

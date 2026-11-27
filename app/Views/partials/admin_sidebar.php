@@ -6,6 +6,7 @@ if (strpos($currentUrl, 'completed-orders') !== false) $active = 'completed-orde
 if (strpos($currentUrl, 'analytics') !== false) $active = 'analytics';
 if (strpos($currentUrl, 'payment-logs') !== false) $active = 'payment-logs';
 if (strpos($currentUrl, 'settings') !== false) $active = 'settings';
+if (strpos($currentUrl, 'about') !== false) $active = 'about';
 ?>
 
 
@@ -50,6 +51,11 @@ if (strpos($currentUrl, 'settings') !== false) $active = 'settings';
         <img src="<?= base_url('images/settings-icon.svg') ?>" alt="" class="setting-icon">
         Settings
     </a>
+
+    <a href="<?= base_url('admin/about') ?>" class="nav-link <?= ($active === 'about') ? 'active' : '' ?>" style="font-size: 0.875rem;">
+    <img src="<?= base_url('images/info.svg') ?>" alt="" class="setting-icon">
+    About
+</a>
 </div>
 
 <div class="logout-wrap">

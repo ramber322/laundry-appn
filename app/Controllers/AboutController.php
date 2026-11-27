@@ -2,14 +2,10 @@
 
 namespace App\Controllers;
 
-class About extends BaseController
+class AboutController extends BaseController
 {
     public function index(): string
     {
-        $data = [
-            'title' => 'About — LaundryMate',
-        ];
-
-        return view('about/index', $data);
+        return view('adminViews/about', ['title' => 'About — LaundryMate']);
     }
 }
