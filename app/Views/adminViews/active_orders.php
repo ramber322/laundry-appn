@@ -17,7 +17,7 @@ $prices = $prices ?? [
 ];
 
 $shop = $shop ?? [
-    'name'      => 'SAS Laundry',
+    'name'      => 'SS Laundry',
     'phone'     => '',
     'address'   => '',
     'sms_ready' => 'Hi {name}! Your laundry {code} is ready for pickup. Please bring your claim code.',
@@ -26,6 +26,14 @@ $shop = $shop ?? [
 $csrfName = csrf_token();
 $csrfHash = csrf_hash();
 ?>
+
+
+<!-- Mobile hamburger  -->
+<button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
 
 <div class="admin-layout">
     <aside class="sidebar">

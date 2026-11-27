@@ -5,52 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment Logs</title>
     <link rel="stylesheet" href="<?= base_url('css/admin_global.css') ?>">
-  <style>
-    /* =========================================
-       PAYMENT LOGS PAGE SPECIFIC STYLES
-       ========================================= */
-
-    /* Topbar Export Button */
-    .btn-export { background: white; color: var(--text); border: 1px solid var(--border); padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: 0.2s; }
-    .btn-export:hover { background: #f8fafc; border-color: var(--primary); color: var(--primary); }
-    .download-icon { width: 16px; height: 16px; }
-
-    /* Summary Cards */
-    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
-    .summary-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .summary-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
-    .summary-value { font-size: 1.75rem; font-weight: 700; margin-top: 0.5rem; letter-spacing: -0.02em; }
-    .summary-value.green { color: var(--success); } 
-    .summary-value.blue { color: var(--primary); }
-    .summary-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem; }
-
-    /* Toolbar & Filters */
-    .toolbar { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); flex-wrap: wrap; gap: 0.75rem; }
-    .filters { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
-    .filter-select { padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; outline: none; background: white; cursor: pointer; }
-    .search-input { padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; outline: none; width: 280px; }
-
-    /* Table */
-    .table-container { background: white; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { background: #f8fafc; padding: 1rem; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
-    td { padding: 1rem; font-size: 0.875rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: #f8fafc; }
-
-    /* Table Elements */
-    .claim-code { font-family: monospace; font-weight: 700; color: var(--primary); background: #eff6ff; padding: 0.2rem 0.5rem; border-radius: 4px; }
-    .cust-info { display: flex; flex-direction: column; }
-    .cust-name { font-weight: 600; }
-    .cust-phone { font-size: 0.75rem; color: var(--text-muted); }
-    .amount { font-weight: 700; font-family: monospace; font-size: 0.95rem; color: var(--success); }
-    .date-cell { font-size: 0.8rem; color: var(--text-muted); }
-    .date-cell strong { color: var(--text); display: block; font-weight: 600; margin-bottom: 2px; }
-    
-    .empty-state { text-align: center; padding: 3rem; color: var(--text-muted); font-size: 0.9rem; }
-</style>
+    <link rel="stylesheet" href="<?= base_url('css/payment_logs.css') ?>">
 </head>
 <body>
+
+<!-- Mobile hamburger + overlay -->
+<button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
 
 <div class="admin-layout">
    <aside class="sidebar">

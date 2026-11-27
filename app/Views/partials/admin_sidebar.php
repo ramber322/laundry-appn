@@ -8,6 +8,10 @@ if (strpos($currentUrl, 'payment-logs') !== false) $active = 'payment-logs';
 if (strpos($currentUrl, 'settings') !== false) $active = 'settings';
 ?>
 
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
 <div class="brand" style="margin-left: 10px;">
     <img 
         src="<?= base_url('images/laundry-icon.png') ?>" 
@@ -54,3 +58,47 @@ if (strpos($currentUrl, 'settings') !== false) $active = 'settings';
         Logout
     </a>
 </div>
+
+<script>
+(function () {
+    const btn = document.getElementById('hamburgerBtn');
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    if (!btn || !sidebar || !overlay) return;
+
+    function open() {
+        sidebar.classList.add('open');
+        overlay.classList.add('active');
+        btn.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+        btn.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    btn.addEventListener('click', function () {
+        sidebar.classList.contains('open') ? close() : open();
+    });
+
+    overlay.addEventListener('click', close);
+
+    sidebar.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) close();
+        });
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && sidebar.classList.contains('open')) close();
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && sidebar.classList.contains('open')) close();
+    });
+})();
+</script>

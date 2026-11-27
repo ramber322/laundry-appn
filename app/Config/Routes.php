@@ -10,6 +10,8 @@ $routes->get('/', function() { return redirect()->to('/track'); });
 $routes->get('track', 'TrackingController::index');
 $routes->get('track/(:segment)', 'TrackingController::view/$1');
 
+
+
 // AUTH ROUTES
 $routes->get('login', 'Home::showLogin');
 $routes->post('login', 'Home::attemptLogin'); 
@@ -18,6 +20,7 @@ $routes->get('logout', 'Home::logout');
 
 // PROTECTED ADMIN ROUTES
 $routes->group('admin', ['filter' => 'auth'], function ($routes) {
+    $routes->get('about', 'About::index');
     
     // Active Orders
     $routes->get('active-orders', 'ActiveOrderController::index');

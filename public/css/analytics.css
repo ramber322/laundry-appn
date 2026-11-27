@@ -1,0 +1,338 @@
+/* Date Filter Buttons */
+.date-filter {
+    display: flex;
+    gap: 0.25rem;
+    background: #f8fafc;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.date-filter button {
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.date-filter button.active {
+    background: var(--primary);
+    color: white;
+}
+
+.date-filter button:hover:not(.active) {
+    color: var(--text);
+}
+
+/* KPI Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+}
+
+.stat-icon.blue { background: #eff6ff; }
+.stat-icon.green { background: #ecfdf5; }
+.stat-icon.amber { background: #fffbeb; }
+.stat-icon.red { background: #fef2f2; }
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 0.75rem;
+    letter-spacing: -0.02em;
+}
+
+.stat-trend {
+    font-size: 0.75rem;
+    margin-top: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.stat-trend.up { color: var(--success); }
+.stat-trend.down { color: var(--danger); }
+.stat-trend.neutral { color: var(--text-muted); }
+
+/* Charts */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.card-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+}
+
+/* Bar Chart */
+.bar-chart {
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: 240px;
+}
+
+.bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar {
+    width: 100%;
+    background: linear-gradient(to top, var(--primary), var(--primary-hover));
+    border-radius: 6px 6px 0 0;
+    min-height: 4px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.bar-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Donut Chart */
+.donut-wrap {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    min-height: 240px;
+}
+
+.donut {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.donut-hole {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px;
+    height: 90px;
+    background: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+
+.donut-hole .total {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.donut-hole .label {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.legend-label {
+    color: var(--text-muted);
+}
+
+.legend-value {
+    margin-left: auto;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text);
+}
+
+/* Bottom Grid (Snapshot & Unpaid) */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.snapshot-list {
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+.snapshot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.snapshot-row:last-child {
+    border-bottom: none;
+}
+
+.snapshot-row .snap-label {
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.snapshot-row .snap-value {
+    font-weight: 700;
+    color: var(--text);
+    font-family: monospace;
+    font-size: 0.95rem;
+}
+
+.snapshot-row .snap-value.green { color: var(--success); }
+.snapshot-row .snap-value.amber { color: var(--warning); }
+.snapshot-row .snap-value.red { color: var(--danger); }
+.snapshot-row .snap-value.blue { color: var(--primary); }
+
+.snapshot-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0.5rem 0;
+}
+
+.unpaid-list {
+    padding: 0.5rem 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.unpaid-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.unpaid-item:last-child {
+    border-bottom: none;
+}
+
+.unpaid-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.unpaid-code {
+    font-family: monospace;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.8rem;
+}
+
+.unpaid-customer {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.unpaid-amount {
+    font-weight: 700;
+    color: var(--danger);
+    font-family: monospace;
+    font-size: 0.95rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
