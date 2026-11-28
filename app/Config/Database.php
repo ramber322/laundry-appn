@@ -28,9 +28,9 @@ class Database extends Config
     'DSN'          => '',
     'hostname'     => 'aws-0-eu-west-1.pooler.supabase.com',
     'username'     => 'postgres.jisgqrufashrlmuusgah',
-    'password'     => 'CobraEnergyDrink@@', // <-- Put your password here
+    'password'     => 'CobraEnergyDrink@@', // <-- password here
     'database'     => 'postgres',
-    'DBDriver'     => 'Postgre', // <-- Changed from MySQLi
+    'DBDriver'     => 'Postgre', // 
     'DBPrefix'     => '',
     'pConnect'     => false,
     'DBDebug'      => true,

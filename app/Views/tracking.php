@@ -141,7 +141,8 @@ Refresh Status</button>
 <div class="page-footer">
     <?= esc($settings['shop_name'] ?? 'SS Laundry') ?> · <?= esc($settings['shop_address'] ?? '123 Main St, Manila') ?><br>
     Need help with your order? <a href="tel:<?= esc($settings['shop_phone'] ?? '09171234567') ?>">Call <?= esc($settings['shop_phone'] ?? '0917-123-4567') ?></a><br>
-    <a href="#">Privacy Policy</a> 
+    <a href="#">Privacy Policy</a> · 
+    <a href="<?= base_url('login') ?>">Staff Login</a>
 </div>
 
 <script>

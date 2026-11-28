@@ -311,6 +311,34 @@
                 font-size: 1.25rem;
             }
         }
+        .back-to-tracking {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.back-to-tracking a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    transition: color 0.15s, background 0.15s;
+}
+
+.back-to-tracking a:hover {
+    color: var(--primary);
+    background: rgba(59, 130, 246, 0.06);
+}
+
+.back-to-tracking .arrow {
+    font-size: 1rem;
+    line-height: 1;
+}
     </style>
 </head>
 <body>
@@ -421,7 +449,11 @@
             </form>
 
         </div>
-
+<div class="back-to-tracking">
+    <a href="<?= base_url('track') ?>">
+        <span class="arrow">←</span> Track your order instead
+    </a>
+</div>
     </div>
 
 <script>
